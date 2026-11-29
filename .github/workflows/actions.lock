@@ -11,6 +11,7 @@ workflows:
     '.github/workflows/audit-actions.yml': []
     '.github/workflows/claude-review.yml': []
     '.github/workflows/flowpact.yml': []
+    '.github/workflows/go.yml': []
     '.github/workflows/metadata.yml':
         - 'amannn/action-semantic-pull-request@v6.1.4'
     '.github/workflows/renovate-config.yml': []

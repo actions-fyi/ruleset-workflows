@@ -1,0 +1,28 @@
+name: Test Go
+# Runs as an organization ruleset workflow ("Require workflows to pass before merging"), where
+# only the workflow name is shown, not the job name, so the name must say what it checks. Rulesets
+# ignore event filters and only run on the default activity types (opened, synchronize and reopened
+# for pull requests, checks_requested for merge groups), so none are set here. A merge queue waits
+# for every required workflow, so this one must also run on merge_group, where it checks the merged
+# result.
+#
+# The check lives in _go.yml of actions-fyi/shared-workflows; see there. It checks the Go modules
+# of the repository: the Taskfile's ci task where the root's Taskfile defines one, and otherwise
+# go mod verify, go mod tidy -diff, gofmt, go vet, go build, go test and golangci-lint on each
+# module, a go.work workspace in one job, independent modules in a job each. Rulesets ignore paths
+# filters too, and a required workflow that never runs would block merging, so it runs in every
+# repository the ruleset targets and passes where there's no Go module. Pushes to main are checked
+# by go.yml of actions-fyi/.github, whose runs also save the build caches this one starts from.
+on:
+  pull_request:
+  merge_group:
+
+permissions: {}
+
+jobs:
+  go:
+    name: Go
+    # What the jobs of _go.yml declare; a called job can't get more.
+    permissions:
+      contents: read # List the modules, and check the repository out
+    uses: actions-fyi/shared-workflows/.github/workflows/_go.yml@v4.5.0
