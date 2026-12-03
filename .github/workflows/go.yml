@@ -22,6 +22,14 @@ on:
 
 permissions: {}
 
+# A newer push to a pull request cancels the whole run of the previous one when it starts, before
+# that run's later jobs could start; the jobs of _go.yml cancel only jobs of their own commit.
+# Every other run gets a group of its own, so a merge group's run is never cancelled. The ruleset-
+# prefix keeps the group apart from a repository's own caller of the same check.
+concurrency:
+  group: ruleset-test-go-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   go:
     name: Go
@@ -29,4 +37,4 @@ jobs:
     permissions:
       contents: read # List the modules, and check the repository out
       pull-requests: read # Read the pull request's title for its API level
-    uses: actions-fyi/shared-workflows/.github/workflows/_go.yml@v4.6.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_go.yml@v5.0.0
