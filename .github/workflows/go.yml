@@ -37,4 +37,4 @@ jobs:
     permissions:
       contents: read # List the modules, and check the repository out
       pull-requests: read # Read the pull request's title for its API level
-    uses: actions-fyi/shared-workflows/.github/workflows/_go.yml@v5.2.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_go.yml@v5.5.2
