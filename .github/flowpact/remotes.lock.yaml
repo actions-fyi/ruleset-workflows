@@ -254,3 +254,6 @@ remotes:
       - problem-count
       - output
       - output-file
+unreadable:
+  actions-fyi/shared-workflows/.github/workflows/_deb-test.yml@v12.1.0: actions-fyi/shared-workflows@v12.1.0 not found, or not readable with this token
+  actions-fyi/shared-workflows/.github/workflows/_msi-test.yml@v12.1.0: actions-fyi/shared-workflows@v12.1.0 not found, or not readable with this token
