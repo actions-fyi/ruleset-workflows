@@ -1,0 +1,40 @@
+name: Test Deb Install
+# Runs as an organization ruleset workflow ("Require workflows to pass before merging"), where
+# only the workflow name is shown, not the job name, so the name must say what it checks. Rulesets
+# ignore event filters and only run on the default activity types (opened, synchronize and reopened
+# for pull requests, checks_requested for merge groups), so none are set here. A merge queue waits
+# for every required workflow, so this one must also run on merge_group, where it checks the merged
+# result.
+#
+# The check lives in _deb-test.yml of actions-fyi/shared-workflows; see there. It builds the Go
+# repository's .deb the way releases do, installs, upgrades, removes and purges it, and runs the
+# repository's own service round trip against it where it has one. The ruleset targets the
+# repositories whose custom property go-release-features holds deb, which is what makes a release
+# build the .deb, so every repository it runs in has one to build. Releases build and attach the
+# .deb from a tag, in _go-release.yml; nothing runs this on a push or a tag.
+on:
+  pull_request:
+  merge_group:
+
+permissions: {}
+
+# A newer push to a pull request cancels the whole run of the previous one. Every other run gets a
+# group of its own, so a merge group's run is never cancelled. The ruleset- prefix keeps the group
+# apart from a repository's own workflow of the same name.
+concurrency:
+  group: ruleset-test-deb-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  deb:
+    name: Deb
+    # This repository runs its own workflows on its pull requests too, but has no package to build,
+    # and the ruleset, which targets go-release-features deb, never runs it here.
+    if: github.repository != 'actions-fyi/ruleset-workflows'
+    # What the jobs of _deb-test.yml declare; a called job can't get more.
+    permissions:
+      contents: read # Check the repository out
+    uses: actions-fyi/shared-workflows/.github/workflows/_deb-test.yml@v12.1.0
+    with:
+      # The commands releases package, from the target repository's variable.
+      commands: ${{ vars.GO_RELEASE_COMMANDS }}

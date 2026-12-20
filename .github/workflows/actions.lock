@@ -10,10 +10,12 @@ workflows:
         - 'kjanat/actionlint@v1.17.1'
     '.github/workflows/audit-actions.yml': []
     '.github/workflows/claude-review.yml': []
+    '.github/workflows/deb.yml': []
     '.github/workflows/flowpact.yml': []
     '.github/workflows/go.yml': []
     '.github/workflows/metadata.yml':
         - 'amannn/action-semantic-pull-request@v6.1.4'
+    '.github/workflows/msi.yml': []
     '.github/workflows/renovate-config.yml': []
     '.github/workflows/typescript.yml': []
 dependencies:

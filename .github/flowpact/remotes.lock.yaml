@@ -61,6 +61,19 @@ remotes:
       results:
         contents: read
         id-token: write
+  actions-fyi/shared-workflows/.github/workflows/_deb-test.yml@v12.1.0:
+    sha: 44487b9e129db5063f83eb52551e23d42946022f
+    kind: workflow
+    inputs:
+      commands:
+        type: string
+        default: ''
+    jobPermissions:
+      build:
+        contents: read
+      install: {}
+      servicetest:
+        contents: read
   actions-fyi/shared-workflows/.github/workflows/_flowpact.yml@v12.1.0:
     sha: 44487b9e129db5063f83eb52551e23d42946022f
     kind: workflow
@@ -111,6 +124,19 @@ remotes:
         contents: read
       api-level:
         pull-requests: read
+  actions-fyi/shared-workflows/.github/workflows/_msi-test.yml@v12.1.0:
+    sha: 44487b9e129db5063f83eb52551e23d42946022f
+    kind: workflow
+    inputs:
+      commands:
+        type: string
+        default: ''
+    jobPermissions:
+      build:
+        contents: read
+      install: {}
+      servicetest:
+        contents: read
   actions-fyi/shared-workflows/.github/workflows/_renovate.yml@v12.1.0:
     sha: 44487b9e129db5063f83eb52551e23d42946022f
     kind: workflow
