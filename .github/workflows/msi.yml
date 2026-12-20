@@ -28,6 +28,9 @@ concurrency:
 jobs:
   msi:
     name: MSI
+    # This repository runs its own workflows on its pull requests too, but has no package to build,
+    # and the ruleset, which targets go-release-features msi, never runs it here.
+    if: github.repository != 'actions-fyi/ruleset-workflows'
     # What the jobs of _msi-test.yml declare; a called job can't get more.
     permissions:
       contents: read # Check the repository out
