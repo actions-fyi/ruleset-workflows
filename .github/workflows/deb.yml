@@ -34,7 +34,7 @@ jobs:
     # What the jobs of _deb-test.yml declare; a called job can't get more.
     permissions:
       contents: read # Check the repository out
-    uses: actions-fyi/shared-workflows/.github/workflows/_deb-test.yml@v12.1.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_deb-test.yml@v12.2.0
     with:
       # The commands releases package, from the target repository's variable.
       commands: ${{ vars.GO_RELEASE_COMMANDS }}
