@@ -13,6 +13,7 @@ workflows:
     '.github/workflows/deb.yml': []
     '.github/workflows/flowpact.yml': []
     '.github/workflows/go.yml': []
+    '.github/workflows/helm.yml': []
     '.github/workflows/metadata.yml':
         - 'amannn/action-semantic-pull-request@v6.1.4'
     '.github/workflows/msi.yml': []
