@@ -1,0 +1,34 @@
+name: Test Helm Charts
+# Runs as an organization ruleset workflow ("Require workflows to pass before merging"), where
+# only the workflow name is shown, not the job name, so the name must say what it checks. Rulesets
+# ignore event filters and only run on the default activity types (opened, synchronize and reopened
+# for pull requests, checks_requested for merge groups), so none are set here. A merge queue waits
+# for every required workflow, so this one must also run on merge_group, where it checks the merged
+# result.
+#
+# The check lives in _helm.yml of actions-fyi/shared-workflows; see there. It lints every chart in
+# the repository's charts directory with chart-testing and installs it on a kind cluster. A
+# repository without a chart passes, so the ruleset can target any repository. Releases package and
+# push the charts in _helm-release.yml; nothing runs this on a push or a tag.
+on:
+  pull_request:
+  merge_group:
+
+permissions: {}
+
+# A newer push to a pull request cancels the whole run of the previous one. Every other run gets a
+# group of its own, so a merge group's run is never cancelled. The ruleset- prefix keeps the group
+# apart from a repository's own workflow of the same name.
+concurrency:
+  group: ruleset-test-helm-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  helm:
+    name: Helm
+    # This repository runs its own workflows on its pull requests too, but has no chart to test.
+    if: github.repository != 'actions-fyi/ruleset-workflows'
+    # What the jobs of _helm.yml declare; a called job can't get more.
+    permissions:
+      contents: read # Find the charts, and check the repository out
+    uses: actions-fyi/shared-workflows/.github/workflows/_helm.yml@v12.3.0
