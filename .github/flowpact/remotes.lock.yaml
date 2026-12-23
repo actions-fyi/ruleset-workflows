@@ -124,6 +124,18 @@ remotes:
         contents: read
       api-level:
         pull-requests: read
+  actions-fyi/shared-workflows/.github/workflows/_helm.yml@v12.3.0:
+    sha: fc5e3270c03a21e1861886a50c5dc88a344bab7f
+    kind: workflow
+    inputs:
+      chart-dirs:
+        type: string
+        default: charts
+    jobPermissions:
+      charts:
+        contents: read
+      test:
+        contents: read
   actions-fyi/shared-workflows/.github/workflows/_msi-test.yml@v12.3.0:
     sha: fc5e3270c03a21e1861886a50c5dc88a344bab7f
     kind: workflow
