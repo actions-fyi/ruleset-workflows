@@ -31,4 +31,4 @@ jobs:
     # What the jobs of _helm.yml declare; a called job can't get more.
     permissions:
       contents: read # Find the charts, and check the repository out
-    uses: actions-fyi/shared-workflows/.github/workflows/_helm.yml@v12.3.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_helm.yml@v12.3.1
